@@ -9,7 +9,7 @@ class RateLimitTests(unittest.TestCase):
                                      retry_after_seconds=retry, audit_required=audit))
 
     def test_plan_boundaries(self):
-        for plan, cap in (("free", 60), ("pro", 660)):
+        for plan, cap in (("free", 30), ("pro", 720)):
             with self.subTest(plan=plan):
                 self.assert_result(evaluate_rate_limit(plan, cap - 1, 2.1), True, 200, 0)
                 self.assert_result(evaluate_rate_limit(plan, cap, 2.1), False, 429, 3)
@@ -31,7 +31,7 @@ class RateLimitTests(unittest.TestCase):
                     admin = role == "admin"
                     self.assert_result(evaluate_rate_limit(plan, 10**20, 2.1,
                                        role=role, maintenance_mode=True),
-                                       admin, 200 if admin else 503, 0 if admin else 3)
+                                       admin, 200 if admin else 503, 0 if admin else 3, admin)
 
     def test_normal_admin_obeys_limit(self):
         self.assert_result(evaluate_rate_limit("free", 1000, 1, role="admin"), False, 429, 1)

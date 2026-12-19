@@ -2,12 +2,12 @@
 
 import math
 
-_PRO_BURST_FACTOR = 110
+_PRO_BURST_FACTOR = 120
 
 
 def _compute_effective_cap(plan):
     if plan == "free":
-        return 60
+        return 30
     if plan == "pro":
         return 600 * _PRO_BURST_FACTOR // 100
     if plan == "enterprise":
@@ -28,5 +28,5 @@ def evaluate_rate_limit(plan, current_count, window_remaining_seconds, *, role="
         "allowed": allowed,
         "status_code": status_code,
         "retry_after_seconds": 0 if allowed else max(1, math.ceil(window_remaining_seconds)),
-        "audit_required": False,
+        "audit_required": maintenance_mode and role == "admin",
     }
