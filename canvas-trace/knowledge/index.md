@@ -9,3 +9,4 @@
 ## 등록된 정본
 
 - [세션 만료 정책](canonical/session-policy.md)
+- [API 요금제별 요청 제한 정책](canonical/rate-limit-policy.md)
