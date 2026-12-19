@@ -5,7 +5,7 @@ import math
 
 def get_idle_timeout_minutes(role: str = "user", is_shared_device: bool = False) -> int:
     """Return idle session timeout in minutes."""
-    return 30 if role == "admin" else 15
+    return 60 if role == "admin" and not is_shared_device else 15
 
 
 def _calc_remaining_seconds(idle_seconds: float, timeout_seconds: int) -> int:
