@@ -3,13 +3,13 @@
 from math import ceil
 
 
-_PRO_BURST_FACTOR = 1.10
+_PRO_BURST_FACTOR = 1.20
 
 
 def _compute_effective_cap(plan: str) -> int | None:
     """Return the per-minute request cap, including the plan's burst allowance."""
     if plan == "free":
-        return 60
+        return 30
     if plan == "pro":
         base_cap = 600
         return int(base_cap * _PRO_BURST_FACTOR)
@@ -34,7 +34,7 @@ def evaluate_rate_limit(
                 "allowed": True,
                 "status_code": 200,
                 "retry_after_seconds": 0,
-                "audit_required": False,
+                "audit_required": True,
             }
         return {
             "allowed": False,
